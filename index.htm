@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>THE BELGIUM BITES</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #ffffff;
+        }
+        /* WELCOME SCREEN */
+        
+        #welcome {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient( 135deg, #fff9df 0%, #fff0b8 35%, #fce6a0 65%, #fff8dc 100%);
+            z-index: 10;
+            opacity: 1;
+            animation: fadeOut 0.8s ease 2.2s forwards;
+        }
+        /* LOGO AND BRAND NAME */
+        
+        .welcome-content {
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 18px;
+        }
+        
+        .welcome-content img {
+            display: block;
+            width: 85%;
+            max-width: 550px;
+            max-height: 65vh;
+            height: auto;
+            object-fit: contain;
+            animation: welcomeZoom 3s ease-in-out forwards;
+        }
+        /* BRAND NAME */
+        
+        .welcome-content h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(25px, 5vw, 46px);
+            font-weight: bold;
+            letter-spacing: 5px;
+            color: #a66b19;
+            text-shadow: 1px 2px 3px #e8d18c;
+            margin: 0;
+        }
+        /* LOGO ANIMATION */
+        
+        @keyframes welcomeZoom {
+            from {
+                opacity: 0;
+                transform: scale(0.92);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        /* SCREEN TRANSITION */
+        
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+        /* PDF MENU */
+        
+        #menu {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #ffffff;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        #menu.show {
+            opacity: 1;
+        }
+        /* MOBILE RESPONSIVE */
+        
+        @media (max-width: 600px) {
+            .welcome-content img {
+                width: 95%;
+                max-height: 55vh;
+            }
+            .welcome-content {
+                gap: 15px;
+            }
+            .welcome-content h1 {
+                font-size: 27px;
+                letter-spacing: 3px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- WELCOME SCREEN -->
+    <div id="welcome">
+
+        <div class="welcome-content">
+
+            <!-- YOUR ORIGINAL LOGO -->
+            <img src="logo.png" alt="Belgium Bites Logo">
+
+            <!-- BRAND NAME -->
+            <h1>THE BELGIUM BITES</h1>
+
+        </div>
+
+    </div>
+
+    <!-- FULL SCREEN PDF MENU -->
+    <iframe id="menu" src="https://drive.google.com/file/d/1Nkn7BtIB93NmRSZTLlGmXo92TbI6glLT/preview" title="Belgium Bites Menu">
+  </iframe>
+
+    <!-- AUTOMATIC TRANSITION -->
+    <script>
+        window.addEventListener("load", function() {
+
+            setTimeout(function() {
+
+                document.getElementById("welcome").style.display = "none";
+
+                document.getElementById("menu").classList.add("show");
+
+            }, 3000);
+
+        });
+    </script>
+
+</body>
+
+</html>
